@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hannah's Ignite Vocab (Hard Mode) 🔥</title>
+    <title>Hannah's Ignite Vocab (Ultimate) 🔥</title>
     <style>
         :root {
             --primary: #d90429; /* Red for Hard Mode */
@@ -81,7 +81,11 @@
             background: #ffc107; color: #333; border: none;
             padding: 10px 20px; border-radius: 20px; font-size: 0.9rem;
             cursor: pointer; margin: 5px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
         }
+        .btn-hint:hover { background: #e0a800; transform: translateY(-2px); }
+        .btn-hint:active { transform: translateY(0); }
 
         .feedback { margin-top: 20px; font-weight: bold; min-height: 1.5em; font-size: 1.1rem; }
 
@@ -93,13 +97,32 @@
         .progress-bar {
             height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease;
         }
+        
+        .error-shake {
+            animation: shake 0.5s;
+            border-color: var(--error) !important;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
         <h1>🔥 Ignite Spelling Challenge</h1>
-        <p class="subtitle">Don't just choose it. TYPE it!</p>
+        <p class="subtitle">Type the Power Word! (30 Questions)</p>
 
         <div id="game-area">
             <div class="question-card">
@@ -108,12 +131,12 @@
             </div>
 
             <div>
-                <input type="text" id="user-input" placeholder="Type the better word here..." autocomplete="off">
+                <input type="text" id="user-input" placeholder="Type answer here..." autocomplete="off">
             </div>
             
             <div>
                 <button class="btn-primary" onclick="checkAnswer()">Submit</button>
-                <button class="btn-hint" onclick="showHint()">💡 Hint</button>
+                <button class="btn-hint" onclick="showHint()">💡 Hint (+1 char)</button>
             </div>
 
             <div class="feedback" id="feedback"></div>
@@ -126,29 +149,52 @@
     </div>
 
     <script>
-        // 🎓 SAME DATABASE, BUT NOW YOU MUST SPELL THEM!
+        // 🎓 IGNITE VOCABULARY DATABASE (30 QUESTIONS PACK)
         const questions = [
+            // --- LEVEL 1: VERBS ---
             { sentence: "Lying is <span class='highlight'>bad</span> for friendships.", answer: "Detrimental", note: "Means causing harm." },
             { sentence: "This graph <span class='highlight'>shows</span> the rise.", answer: "Demonstrates", note: "Scientific word for show." },
             { sentence: "Pollution is a <span class='highlight'>big</span> problem.", answer: "Significant", note: "Means sufficiently great." },
             { sentence: "Technology has <span class='highlight'>changed</span> our lives.", answer: "Transformed", note: "Means changed completely." },
             { sentence: "Vegetables are <span class='highlight'>good</span> for you.", answer: "Beneficial", note: "Means having a good effect." },
+            
+            // --- LEVEL 2: OPINIONS ---
             { sentence: "Honesty is <span class='highlight'>important</span>.", answer: "Crucial", note: "Means decisive or critical." },
             { sentence: "Lies can <span class='highlight'>ruin</span> trust.", answer: "Destroy", note: "Stronger than ruin." },
             { sentence: "I <span class='highlight'>think</span> it is true.", answer: "Believe", note: "Use this instead of think." },
             { sentence: "We must <span class='highlight'>fix</span> the issue.", answer: "Resolve", note: "Find a solution." },
             { sentence: "It was a <span class='highlight'>sad</span> event.", answer: "Devastating", note: "Highly destructive or damaging." },
-            { sentence: "<span class='highlight'>Also</span>, we must consider...", answer: "Furthermore", note: "Good for starting paragraphs." },
+
+            // --- LEVEL 3: CONNECTIVES ---
+            { sentence: "<span class='highlight'>Also</span>, we must consider...", answer: "Furthermore", note: "Start a new paragraph with this." },
+            { sentence: "<span class='highlight'>So</span>, we should stop.", answer: "Consequently", note: "Shows cause and effect." },
             { sentence: "<span class='highlight'>But</span>, I disagree.", answer: "However", note: "Best counter-argument word." },
+            { sentence: "<span class='highlight'>In the end</span>, honesty is best.", answer: "Ultimately", note: "Perfect for conclusions." },
+
+            // --- LEVEL 4: ADJECTIVES ---
             { sentence: "The view was <span class='highlight'>beautiful</span>.", answer: "Breathtaking", note: "Astonishing or awe-inspiring." },
+            { sentence: "The room was <span class='highlight'>dirty</span>.", answer: "Filthy", note: "Extremely dirty." },
+            { sentence: "He was <span class='highlight'>scared</span>.", answer: "Terrified", note: "Intense fear." },
+            { sentence: "The test was <span class='highlight'>hard</span>.", answer: "Challenging", note: "Sounds more academic." },
+            { sentence: "She was <span class='highlight'>happy</span>.", answer: "Delighted", note: "Shows great pleasure." },
             { sentence: "It is <span class='highlight'>clear</span> that...", answer: "Evident", note: "Plain or obvious." },
+
+            // --- LEVEL 5: ADVANCED ---
             { sentence: "We need to <span class='highlight'>stop</span> bullying.", answer: "Eliminate", note: "Completely remove." },
+            { sentence: "The problem is <span class='highlight'>everywhere</span>.", answer: "Widespread", note: "Found over a large area." },
+            { sentence: "It is <span class='highlight'>necessary</span>.", answer: "Imperative", note: "Of vital importance." },
             { sentence: "It makes it <span class='highlight'>worse</span>.", answer: "Exacerbates", note: "Make a problem worse." },
-            { sentence: "It is <span class='highlight'>necessary</span>.", answer: "Imperative", note: "Of vital importance." }
+            { sentence: "He <span class='highlight'>gave</span> a reason.", answer: "Provided", note: "Use 'provide' for examples." },
+            { sentence: "It <span class='highlight'>makes</span> me think of...", answer: "Reminds", note: "Connects ideas." },
+            { sentence: "The main <span class='highlight'>part</span>...", answer: "Element", note: "Or Aspect." },
+            { sentence: "We should <span class='highlight'>look at</span> it.", answer: "Examine", note: "Inspect closely." },
+            { sentence: "Many <span class='highlight'>different</span> views.", answer: "Diverse", note: "Showing variety." },
+            { sentence: "It is <span class='highlight'>possible</span>.", answer: "Viable", note: "Capable of working successfully." }
         ];
 
         let currentQuestionIndex = 0;
-        let score = 0;
+        let shuffledQuestions = [];
+        let hintLevel = 0; // Tracks how many letters to show
 
         const sentenceDisplay = document.getElementById('sentence-display');
         const userInput = document.getElementById('user-input');
@@ -156,40 +202,58 @@
         const nextBtn = document.getElementById('next-btn');
         const progressBar = document.getElementById('progress-bar');
 
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function initGame() {
+            shuffledQuestions = shuffle([...questions]);
+            currentQuestionIndex = 0;
+            loadQuestion();
+        }
+
         function loadQuestion() {
-            const currentQ = questions[currentQuestionIndex];
+            const currentQ = shuffledQuestions[currentQuestionIndex];
             sentenceDisplay.innerHTML = currentQ.sentence;
+            
+            // RESET EVERYTHING
             userInput.value = "";
             userInput.focus();
             feedbackDisplay.innerHTML = "";
             nextBtn.style.display = "none";
+            hintLevel = 0; // Reset hints for new word
             
-            // Update Progress
             const progress = (currentQuestionIndex / questions.length) * 100;
             progressBar.style.width = `${progress}%`;
         }
 
         function showHint() {
-            const currentQ = questions[currentQuestionIndex];
-            const firstLetter = currentQ.answer.charAt(0);
-            const length = currentQ.answer.length;
-            feedbackDisplay.innerHTML = `Hint: Starts with <b>${firstLetter}</b>... (${length} letters)`;
+            const currentQ = shuffledQuestions[currentQuestionIndex];
+            
+            // Increase hint level but don't exceed word length
+            if (hintLevel < currentQ.answer.length) {
+                hintLevel++;
+            }
+
+            // Get the substring of the answer
+            const revealedPart = currentQ.answer.substring(0, hintLevel);
+            
+            feedbackDisplay.innerHTML = `Hint: <b>${revealedPart}</b>... (${currentQ.answer.length} letters)`;
             feedbackDisplay.style.color = "#d39e00";
+            
             userInput.focus();
         }
 
         function checkAnswer() {
-            const currentQ = questions[currentQuestionIndex];
+            const currentQ = shuffledQuestions[currentQuestionIndex];
             const userText = userInput.value.trim();
 
             if (userText.toLowerCase() === currentQ.answer.toLowerCase()) {
-                // Correct!
                 feedbackDisplay.innerHTML = `✅ Correct! <b>${currentQ.answer}</b><br><span style='font-size:0.9rem'>${currentQ.note}</span>`;
                 feedbackDisplay.style.color = "var(--success)";
                 nextBtn.style.display = "inline-block";
-                userInput.blur(); // Hide keyboard on mobile
+                userInput.blur();
             } else {
-                // Wrong
                 feedbackDisplay.innerHTML = `❌ Not quite. Check your spelling!`;
                 feedbackDisplay.style.color = "var(--error)";
                 userInput.classList.add('error-shake');
@@ -221,7 +285,7 @@
             }
         });
 
-        loadQuestion();
+        initGame();
     </script>
 </body>
 </html>

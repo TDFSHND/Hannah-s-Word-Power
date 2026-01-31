@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hannah's Ignite Vocab Booster 🚀</title>
+    <title>Hannah's Ignite Vocab (Hard Mode) 🔥</title>
     <style>
         :root {
-            --primary: #6a11cb;
-            --secondary: #2575fc;
+            --primary: #d90429; /* Red for Hard Mode */
+            --secondary: #ef233c;
             --accent: #ffd700;
             --text: #333;
             --white: #ffffff;
@@ -17,7 +17,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, var(--primary), #8d99ae);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -29,172 +29,95 @@
         .container {
             background: var(--white);
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             width: 90%;
             max-width: 600px;
             padding: 30px;
             text-align: center;
             position: relative;
-            overflow: hidden;
         }
 
-        h1 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            font-size: 2rem;
-        }
-
-        .subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 1rem;
-        }
-
-        .score-board {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-weight: bold;
-            color: var(--primary);
-            background: #f0f0f0;
-            padding: 5px 15px;
-            border-radius: 15px;
-        }
+        h1 { color: var(--primary); margin-bottom: 10px; }
+        .subtitle { color: #666; margin-bottom: 30px; font-weight: bold;}
 
         .question-card {
             background: #f8f9fa;
             border-radius: 15px;
             padding: 25px;
             margin-bottom: 25px;
-            border-left: 5px solid var(--accent);
+            border-left: 5px solid var(--primary);
         }
 
-        .sentence {
-            font-size: 1.3rem;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
+        .sentence { font-size: 1.3rem; line-height: 1.6; margin-bottom: 10px; }
         .highlight {
-            background-color: #ffeeba;
-            padding: 2px 5px;
-            border-radius: 4px;
-            border-bottom: 2px solid #ffc107;
-            font-weight: bold;
-            color: #d39e00;
+            background-color: #ffcccc; padding: 2px 5px;
+            border-radius: 4px; border-bottom: 2px solid var(--primary);
+            color: #800000; font-weight: bold;
         }
 
-        .instruction {
-            font-size: 0.9rem;
-            color: #888;
-            font-style: italic;
-        }
-
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        button.option-btn {
-            background: var(--white);
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
+        /* Input Styles */
+        input[type="text"] {
+            width: 70%;
             padding: 15px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            color: var(--text);
-            font-weight: 600;
+            font-size: 1.2rem;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+        input[type="text"]:focus { border-color: var(--primary); }
+
+        .btn-primary {
+            background: var(--primary); color: white; border: none;
+            padding: 12px 30px; border-radius: 25px; font-size: 1.1rem;
+            cursor: pointer; margin: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover { background: #b00020; }
+
+        .btn-hint {
+            background: #ffc107; color: #333; border: none;
+            padding: 10px 20px; border-radius: 20px; font-size: 0.9rem;
+            cursor: pointer; margin: 5px;
         }
 
-        button.option-btn:hover {
-            border-color: var(--primary);
-            background: #f0f4ff;
-            transform: translateY(-2px);
-        }
-
-        button.option-btn.correct {
-            background: var(--success);
-            color: white;
-            border-color: var(--success);
-        }
-
-        button.option-btn.wrong {
-            background: var(--error);
-            color: white;
-            border-color: var(--error);
-        }
-
-        .feedback {
-            margin-top: 20px;
-            font-weight: bold;
-            min-height: 1.5em;
-            font-size: 1.1rem;
-        }
-
-        .next-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            margin-top: 20px;
-            display: none;
-            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
-        }
-
-        .next-btn:hover {
-            background: #5a0eb3;
-        }
+        .feedback { margin-top: 20px; font-weight: bold; min-height: 1.5em; font-size: 1.1rem; }
 
         /* Progress Bar */
         .progress-container {
-            width: 100%;
-            height: 10px;
-            background: #e0e0e0;
-            border-radius: 5px;
-            margin-top: 20px;
-            overflow: hidden;
+            width: 100%; height: 10px; background: #e0e0e0;
+            border-radius: 5px; margin-top: 20px; overflow: hidden;
         }
-        
         .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--secondary));
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        @media (max-width: 500px) {
-            .options-grid {
-                grid-template-columns: 1fr;
-            }
+            height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div class="score-board">Score: <span id="score">0</span></div>
-        
-        <h1>Ignite Word Power 🚀</h1>
-        <p class="subtitle">Swap the "Basic Word" for a "Power Word"!</p>
+        <h1>🔥 Ignite Spelling Challenge</h1>
+        <p class="subtitle">Don't just choose it. TYPE it!</p>
 
         <div id="game-area">
             <div class="question-card">
-                <div class="sentence" id="sentence-display">
-                    Loading...
-                </div>
-                <div class="instruction">Select the best replacement for the highlighted word.</div>
+                <div class="sentence" id="sentence-display">Loading...</div>
+                <div style="font-size: 0.9rem; color: #666;">Replace the highlighted word:</div>
             </div>
 
-            <div class="options-grid" id="options-container">
-                </div>
+            <div>
+                <input type="text" id="user-input" placeholder="Type the better word here..." autocomplete="off">
+            </div>
+            
+            <div>
+                <button class="btn-primary" onclick="checkAnswer()">Submit</button>
+                <button class="btn-hint" onclick="showHint()">💡 Hint</button>
+            </div>
 
             <div class="feedback" id="feedback"></div>
-            <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question ➡️</button>
+            <button class="btn-primary" id="next-btn" style="display:none; background:#28a745;" onclick="nextQuestion()">Next ➡️</button>
         </div>
 
         <div class="progress-container">
@@ -203,178 +126,102 @@
     </div>
 
     <script>
-        // 🎓 IGNITE VOCABULARY DATABASE
-        // You can add more questions here!
+        // 🎓 SAME DATABASE, BUT NOW YOU MUST SPELL THEM!
         const questions = [
-            {
-                sentence: "Lying is <span class='highlight'>bad</span> for your friendships.",
-                answer: "Detrimental",
-                options: ["Detrimental", "Unpleasant", "Annoying", "Sad"],
-                note: "💡 'Detrimental' means causing harm or damage."
-            },
-            {
-                sentence: "This graph <span class='highlight'>shows</span> that temperatures are rising.",
-                answer: "Demonstrates",
-                options: ["Demonstrates", "Looks", "Sees", "Guesses"],
-                note: "💡 'Demonstrate' means to show clearly with evidence."
-            },
-            {
-                sentence: "Pollution is a <span class='highlight'>big</span> problem for the world.",
-                answer: "Significant",
-                options: ["Significant", "Fat", "Large", "Heavy"],
-                note: "💡 'Significant' means sufficiently great or important."
-            },
-            {
-                sentence: "The internet has <span class='highlight'>changed</span> how we communicate.",
-                answer: "Transformed",
-                options: ["Transformed", "Moved", "Swapped", "Fixed"],
-                note: "💡 'Transform' means to make a thorough or dramatic change."
-            },
-            {
-                sentence: "It is <span class='highlight'>good</span> to eat healthy food.",
-                answer: "Beneficial",
-                options: ["Beneficial", "Nice", "Cool", "Fun"],
-                note: "💡 'Beneficial' means resulting in good; favourable."
-            },
-            {
-                sentence: "Honesty is <span class='highlight'>important</span> for building trust.",
-                answer: "Crucial",
-                options: ["Crucial", "Okay", "Simple", "Easy"],
-                note: "💡 'Crucial' means decisive or critically important."
-            },
-            {
-                sentence: "Lies can <span class='highlight'>ruin</span> a person's reputation.",
-                answer: "Destroy",
-                options: ["Destroy", "Mess up", "Bump", "Hit"],
-                note: "💡 'Destroy' is stronger and more formal than 'ruin'."
-            },
-            {
-                sentence: "I <span class='highlight'>think</span> that children should vote.",
-                answer: "Believe",
-                options: ["Believe", "Guess", "Reckon", "Wonder"],
-                note: "💡 In essays, 'I strongly believe' is better than 'I think'."
-            },
-            {
-                sentence: "We must <span class='highlight'>fix</span> this issue immediately.",
-                answer: "Resolve",
-                options: ["Resolve", "Do", "Make", "Help"],
-                note: "💡 'Resolve' implies finding a solution to a problem."
-            },
-            {
-                sentence: "Inequality is a <span class='highlight'>sad</span> reality of our society.",
-                answer: "Devastating",
-                options: ["Devastating", "Bad", "Crying", "Blue"],
-                note: "💡 'Devastating' carries much more emotional weight."
-            }
+            { sentence: "Lying is <span class='highlight'>bad</span> for friendships.", answer: "Detrimental", note: "Means causing harm." },
+            { sentence: "This graph <span class='highlight'>shows</span> the rise.", answer: "Demonstrates", note: "Scientific word for show." },
+            { sentence: "Pollution is a <span class='highlight'>big</span> problem.", answer: "Significant", note: "Means sufficiently great." },
+            { sentence: "Technology has <span class='highlight'>changed</span> our lives.", answer: "Transformed", note: "Means changed completely." },
+            { sentence: "Vegetables are <span class='highlight'>good</span> for you.", answer: "Beneficial", note: "Means having a good effect." },
+            { sentence: "Honesty is <span class='highlight'>important</span>.", answer: "Crucial", note: "Means decisive or critical." },
+            { sentence: "Lies can <span class='highlight'>ruin</span> trust.", answer: "Destroy", note: "Stronger than ruin." },
+            { sentence: "I <span class='highlight'>think</span> it is true.", answer: "Believe", note: "Use this instead of think." },
+            { sentence: "We must <span class='highlight'>fix</span> the issue.", answer: "Resolve", note: "Find a solution." },
+            { sentence: "It was a <span class='highlight'>sad</span> event.", answer: "Devastating", note: "Highly destructive or damaging." },
+            { sentence: "<span class='highlight'>Also</span>, we must consider...", answer: "Furthermore", note: "Good for starting paragraphs." },
+            { sentence: "<span class='highlight'>But</span>, I disagree.", answer: "However", note: "Best counter-argument word." },
+            { sentence: "The view was <span class='highlight'>beautiful</span>.", answer: "Breathtaking", note: "Astonishing or awe-inspiring." },
+            { sentence: "It is <span class='highlight'>clear</span> that...", answer: "Evident", note: "Plain or obvious." },
+            { sentence: "We need to <span class='highlight'>stop</span> bullying.", answer: "Eliminate", note: "Completely remove." },
+            { sentence: "It makes it <span class='highlight'>worse</span>.", answer: "Exacerbates", note: "Make a problem worse." },
+            { sentence: "It is <span class='highlight'>necessary</span>.", answer: "Imperative", note: "Of vital importance." }
         ];
 
         let currentQuestionIndex = 0;
         let score = 0;
-        let shuffledQuestions = [];
 
         const sentenceDisplay = document.getElementById('sentence-display');
-        const optionsContainer = document.getElementById('options-container');
+        const userInput = document.getElementById('user-input');
         const feedbackDisplay = document.getElementById('feedback');
         const nextBtn = document.getElementById('next-btn');
-        const scoreDisplay = document.getElementById('score');
         const progressBar = document.getElementById('progress-bar');
 
-        // Shuffle array function
-        function shuffle(array) {
-            return array.sort(() => Math.random() - 0.5);
-        }
-
-        function initGame() {
-            shuffledQuestions = shuffle([...questions]); // Clone and shuffle
-            currentQuestionIndex = 0;
-            score = 0;
-            scoreDisplay.innerText = score;
-            loadQuestion();
-        }
-
         function loadQuestion() {
-            const currentQ = shuffledQuestions[currentQuestionIndex];
-            
-            // Update Progress Bar
-            const progress = ((currentQuestionIndex) / questions.length) * 100;
-            progressBar.style.width = `${progress}%`;
-
-            // Display Sentence
+            const currentQ = questions[currentQuestionIndex];
             sentenceDisplay.innerHTML = currentQ.sentence;
-
-            // Reset UI
+            userInput.value = "";
+            userInput.focus();
             feedbackDisplay.innerHTML = "";
-            feedbackDisplay.className = "feedback";
             nextBtn.style.display = "none";
-            optionsContainer.innerHTML = "";
-
-            // Shuffle Options
-            const options = shuffle([...currentQ.options]);
-
-            options.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                btn.innerText = opt;
-                btn.onclick = () => checkAnswer(btn, opt, currentQ);
-                optionsContainer.appendChild(btn);
-            });
+            
+            // Update Progress
+            const progress = (currentQuestionIndex / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
         }
 
-        function checkAnswer(btn, selected, currentQ) {
-            // Disable all buttons
-            const allBtns = document.querySelectorAll('.option-btn');
-            allBtns.forEach(b => b.disabled = true);
+        function showHint() {
+            const currentQ = questions[currentQuestionIndex];
+            const firstLetter = currentQ.answer.charAt(0);
+            const length = currentQ.answer.length;
+            feedbackDisplay.innerHTML = `Hint: Starts with <b>${firstLetter}</b>... (${length} letters)`;
+            feedbackDisplay.style.color = "#d39e00";
+            userInput.focus();
+        }
 
-            if (selected === currentQ.answer) {
-                btn.classList.add('correct');
-                feedbackDisplay.innerHTML = `✅ Correct! <br><span style="font-size:0.9rem; font-weight:normal;">${currentQ.note}</span>`;
+        function checkAnswer() {
+            const currentQ = questions[currentQuestionIndex];
+            const userText = userInput.value.trim();
+
+            if (userText.toLowerCase() === currentQ.answer.toLowerCase()) {
+                // Correct!
+                feedbackDisplay.innerHTML = `✅ Correct! <b>${currentQ.answer}</b><br><span style='font-size:0.9rem'>${currentQ.note}</span>`;
                 feedbackDisplay.style.color = "var(--success)";
-                score += 10;
-                scoreDisplay.innerText = score;
-                triggerConfetti();
+                nextBtn.style.display = "inline-block";
+                userInput.blur(); // Hide keyboard on mobile
             } else {
-                btn.classList.add('wrong');
-                // Highlight the correct one
-                allBtns.forEach(b => {
-                    if (b.innerText === currentQ.answer) b.classList.add('correct');
-                });
-                feedbackDisplay.innerHTML = `❌ Nice try! The best word is <b>${currentQ.answer}</b>.`;
+                // Wrong
+                feedbackDisplay.innerHTML = `❌ Not quite. Check your spelling!`;
                 feedbackDisplay.style.color = "var(--error)";
-            }
-
-            nextBtn.style.display = "inline-block";
-            
-            if (currentQuestionIndex === questions.length - 1) {
-                nextBtn.innerText = "Finish! 🎉";
-                nextBtn.onclick = finishGame;
+                userInput.classList.add('error-shake');
+                setTimeout(() => userInput.classList.remove('error-shake'), 500);
             }
         }
 
         function nextQuestion() {
             currentQuestionIndex++;
-            loadQuestion();
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                document.querySelector('.container').innerHTML = `
+                    <h1>🎉 MISSION COMPLETE! 🎉</h1>
+                    <p>You are now a Vocabulary Master.</p>
+                    <button class="btn-primary" onclick="location.reload()">Play Again 🔄</button>
+                `;
+            }
         }
 
-        function finishGame() {
-            document.querySelector('.container').innerHTML = `
-                <h1>🎉 Amazing Job! 🎉</h1>
-                <p>Your Final Score: <strong>${score} / ${questions.length * 10}</strong></p>
-                <p>You have unlocked new Vocabulary Weapons!</p>
-                <button class="next-btn" style="display:inline-block" onclick="location.reload()">Play Again 🔄</button>
-            `;
-            triggerConfetti();
-        }
+        // Allow "Enter" key to submit
+        userInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                if (nextBtn.style.display === "none") {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
 
-        // Simple Confetti Effect
-        function triggerConfetti() {
-            // Just a visual placeholder logic, or you can add canvas-confetti library if you want
-            // For this simple version, we'll just animate the background slightly
-            document.body.style.background = `linear-gradient(${Math.random() * 360}deg, var(--primary), var(--secondary))`;
-        }
-
-        // Start the game
-        initGame();
-
+        loadQuestion();
     </script>
 </body>
 </html>
